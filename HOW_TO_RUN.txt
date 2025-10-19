@@ -1,0 +1,193 @@
+╔════════════════════════════════════════════════════════════════╗
+║          HOW TO SET UP AND RUN IN VS CODE                     ║
+╚════════════════════════════════════════════════════════════════╝
+
+STEP 1: OPEN PROJECT IN VS CODE
+================================
+1. Open VS Code application
+2. Click "File" → "Open Folder"
+3. Navigate to and select the "habit-tracker-api" folder
+4. Click "Select Folder" or "Open"
+
+STEP 2: OPEN TERMINAL IN VS CODE
+=================================
+Method 1: Menu
+  - Click "View" → "Terminal"
+
+Method 2: Keyboard Shortcut
+  - Windows/Linux: Ctrl + `
+  - Mac: Cmd + `
+
+STEP 3: INSTALL DEPENDENCIES
+=============================
+In the terminal, type:
+
+    npm install
+
+Press Enter and wait for installation to complete.
+
+STEP 4: VERIFY ENVIRONMENT
+===========================
+The .env file is already configured with database credentials.
+No changes needed!
+
+STEP 5: START THE SERVER
+=========================
+In the terminal, type:
+
+    npm start
+
+You should see:
+    Server running on port 3000
+    API available at http://localhost:3000
+
+STEP 6: TEST THE API
+====================
+Open a new browser tab and go to:
+
+    http://localhost:3000
+
+You should see:
+    {
+      "message": "Habit Tracker API is running",
+      "version": "1.0.0"
+    }
+
+STEP 7: TEST WITH POSTMAN (RECOMMENDED)
+========================================
+1. Download Postman from: https://www.postman.com/downloads/
+2. Open Postman
+3. Click "Import" button
+4. Select "postman_collection.json" from project folder
+5. All API endpoints will be imported
+6. Start testing!
+
+ALTERNATIVE: RUN IN DEVELOPMENT MODE
+=====================================
+For auto-restart on file changes:
+
+    npm run dev
+
+This uses nodemon to automatically restart the server when you
+make code changes.
+
+═══════════════════════════════════════════════════════════════
+
+QUICK API TESTING GUIDE
+═══════════════════════════════════════════════════════════════
+
+1. REGISTER A USER
+------------------
+POST http://localhost:3000/register
+Body (JSON):
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "test123"
+}
+
+2. LOGIN
+--------
+POST http://localhost:3000/login
+Body (JSON):
+{
+  "email": "test@example.com",
+  "password": "test123"
+}
+
+SAVE THE TOKEN from response!
+
+3. CREATE A HABIT
+-----------------
+POST http://localhost:3000/habits
+Headers:
+  Authorization: Bearer YOUR_TOKEN_HERE
+Body (JSON):
+{
+  "title": "Morning Exercise",
+  "description": "30 min workout",
+  "frequency": "daily",
+  "tags": ["health"]
+}
+
+4. TRACK THE HABIT
+------------------
+POST http://localhost:3000/habits/HABIT_ID/track
+Headers:
+  Authorization: Bearer YOUR_TOKEN_HERE
+
+5. VIEW HISTORY
+---------------
+GET http://localhost:3000/habits/HABIT_ID/history
+Headers:
+  Authorization: Bearer YOUR_TOKEN_HERE
+
+═══════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+Problem: "npm: command not found"
+Solution: Install Node.js from https://nodejs.org/
+
+Problem: "Port 3000 already in use"
+Solution:
+  Windows: netstat -ano | findstr :3000
+           taskkill /PID <PID> /F
+  Mac/Linux: lsof -ti:3000 | xargs kill -9
+
+Problem: "Cannot find module"
+Solution: Run "npm install" again
+
+Problem: Server won't start
+Solution:
+  1. Check .env file exists
+  2. Run "npm install"
+  3. Try "npm run dev" instead
+
+═══════════════════════════════════════════════════════════════
+
+AVAILABLE COMMANDS
+═══════════════════════════════════════════════════════════════
+
+npm start       - Start server (production mode)
+npm run dev     - Start with auto-reload (development mode)
+npm run build   - Verify project setup
+
+═══════════════════════════════════════════════════════════════
+
+IMPORTANT FILES TO READ
+═══════════════════════════════════════════════════════════════
+
+1. README.md - Complete API documentation with all endpoints
+2. SETUP_INSTRUCTIONS.md - Detailed setup guide
+3. QUICK_START.md - 5-minute quick start guide
+4. PROJECT_SUMMARY.txt - Complete project overview
+
+═══════════════════════════════════════════════════════════════
+
+TIPS
+═══════════════════════════════════════════════════════════════
+
+✓ Keep the terminal running while testing the API
+✓ Use Postman for easy API testing
+✓ Check README.md for detailed API documentation
+✓ All habit routes need Authorization header with JWT token
+✓ JWT tokens expire after 7 days
+
+═══════════════════════════════════════════════════════════════
+
+NEED HELP?
+═══════════════════════════════════════════════════════════════
+
+1. Check error messages in terminal
+2. Read README.md for API details
+3. Verify .env file is configured
+4. Make sure server is running (npm start)
+5. Check all code comments (in Hinglish/English)
+
+═══════════════════════════════════════════════════════════════
+
+You're all set! Run "npm start" and begin testing! 🚀
+
+═══════════════════════════════════════════════════════════════
